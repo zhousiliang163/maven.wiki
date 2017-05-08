@@ -1,0 +1,12 @@
+### 1. maven项目在eclipse的library中没有Maven Dependencies
+有问题的项目的.classpath文件是没有"org.eclipse.m2e.MAVEN2_CLASSPATH_CONTAINER"这部分的。将这行拷贝到有问题的项目中，重新加载项目，OK了。
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" output="target/classes" path="src/main/java"/>
+	<classpathentry excluding="**" kind="src" output="target/classes" path="src/main/resources"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/jdk1.7.0_45"/>
+	<classpathentry kind="con" path="org.eclipse.m2e.MAVEN2_CLASSPATH_CONTAINER"/>
+	<classpathentry kind="output" path="target/classes"/>
+</classpath>
+```
